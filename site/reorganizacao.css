@@ -1,0 +1,120 @@
+/* Versão reorganizada — blocos novos (abertura animada, camadas do corpo, fecho, discriminação). */
+
+/* Abertura: a animação, sem cortes laterais, com botão de som */
+.opening-animation video{object-fit:contain!important;cursor:pointer}
+.opening-sound{position:absolute;right:clamp(16px,3vw,36px);bottom:clamp(18px,4vh,40px);z-index:3;display:flex;align-items:center;gap:8px;
+ min-height:44px;padding:0 18px;border-radius:40px;border:1px solid #ffffff55;background:#121413cc;color:#fff;font:500 13px var(--mono);
+ letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(8px)}
+.opening-sound span{color:var(--ember-glow)}
+.opening-sound:hover{border-color:var(--ember-glow)}
+.opening-sound[aria-pressed="true"] b::after{content:" ✓"}
+.opening-note{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(18px,4vh,40px);z-index:3;margin:0;font:400 12px var(--mono);letter-spacing:.06em;color:#ffffffa8}
+.opening-animation.finished .opening-sound,.opening-animation.finished .opening-note{opacity:0;pointer-events:none}
+
+/* Cartão de camada (reaproveita o estilo do antigo «fio condutor») */
+.layer-card .thread-q{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px)}
+
+/* Camada 1 — sequência pela ordem de chegada */
+.exterior-chapter h2 em,.radiation-chapter h2 em,.final-question h2 em{color:var(--ember-glow)}
+.ext-sequence{list-style:none;margin:46px 0 30px;padding:0;display:grid;gap:0;border-left:1px solid #eaa66e55}
+.ext-step{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:30px 0 30px 28px;position:relative;border-bottom:1px solid #ffffff14}
+.ext-step::before{content:"";position:absolute;left:-6px;top:38px;width:11px;height:11px;border-radius:50%;background:var(--ember-glow);box-shadow:0 0 0 5px #eaa66e22}
+.ext-time{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ember-glow);padding-top:6px}
+.ext-kicker{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0 0 6px}
+.ext-step h3{margin:0 0 10px;font-size:clamp(22px,2.2vw,28px)}
+.ext-step p{max-width:68ch}
+.ext-reach{margin-top:12px;padding:10px 14px;border-left:3px solid var(--ember-glow);background:#eaa66e12;font-size:15px}
+.ext-bridge{max-width:70ch;margin:34px 0 10px;font-size:18px}
+
+/* A sombra nos degraus */
+.shadow-figure{margin:50px 0 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.shadow-figure img{width:100%;height:auto;display:block}
+.shadow-slot{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed #ffffff40;background:repeating-linear-gradient(135deg,#ffffff06 0 12px,transparent 12px 24px);color:#ffffffa0;font-size:14px}
+.shadow-figure figcaption{font-size:15px!important;line-height:1.6;opacity:1!important;color:inherit!important}
+.shadow-figure figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:8px}
+
+/* Camada 3 — sinais da radiação à superfície */
+.radiation-outside{margin-top:70px;padding-top:50px;border-top:1px solid #ffffff1f}
+.outside-signs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;padding:0;margin:26px 0}
+.outside-signs li{padding:20px;border:1px solid #ffffff22;border-radius:8px;background:#ffffff06;font-size:15.5px;line-height:1.55}
+.outside-signs b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:6px;color:var(--ember-glow)}
+
+/* Fecho — a melhoria enganadora, explicada em quatro passos */
+.explain-steps{list-style:none;padding:0;margin:44px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:none}
+.explain-steps li{padding:22px;border-top:3px solid var(--ember-glow);background:#ffffff07;border-radius:0 0 8px 8px}
+.explain-steps span{font:500 12px var(--mono);letter-spacing:.12em;color:var(--ember-glow)}
+.explain-steps h3{margin:8px 0;font-size:21px}
+.explain-steps p{font-size:15px;line-height:1.55;margin:0}
+.effects-time{margin-top:80px;padding-top:50px;border-top:1px solid #ffffff1f}
+
+/* Discriminação */
+.discrimination{background:var(--paper);color:var(--ink);width:auto;padding-inline:max(24px,calc((100% - 1180px)/2))}
+.discrimination .rad-kicker{color:var(--ember)}
+.discrimination h2{font-size:clamp(40px,5vw,64px);margin:0 0 20px}
+.discrimination-body{max-width:72ch}
+.discrimination-body h3{font-size:26px;margin:10px 0 12px}
+.discrimination-body a:not([data-cite]){color:var(--ember);text-decoration:underline;text-underline-offset:.2em}
+
+@media (max-width:900px){
+ .outside-signs,.explain-steps{grid-template-columns:1fr 1fr}
+ .shadow-figure{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+ .ext-step{grid-template-columns:1fr;gap:8px;padding-left:22px}
+ .outside-signs,.explain-steps{grid-template-columns:1fr}
+ .opening-note{display:none}
+}
+.shadow-figure img{border-radius:4px}
+.shadow-credit{display:block;margin-top:10px;font-size:13px;opacity:.75}
+.shadow-figure .rad-source{display:inline-block;margin-top:6px}
+
+/* Fotografias junto de cada ferida */
+.ext-notice{max-width:70ch;margin-top:26px}
+.ext-photos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;max-width:860px}
+.ext-photos.one{grid-template-columns:minmax(0,520px)}
+.ext-photo{margin:0}
+.ext-photo .photo-label{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ember-glow);margin:0 0 8px}
+.ext-photo img{width:100%;height:auto;display:block;border-radius:4px}
+.ext-photo figcaption{margin-top:10px;font-size:13.5px!important;line-height:1.55}
+.ext-photo .rad-source{display:inline-block;margin-top:4px}
+.ext-step .shadow-figure{margin:26px 0 4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:700px){.ext-photos,.ext-step .shadow-figure{grid-template-columns:1fr}}
+
+/* Painel «Quando a pele fecha»: texto e esquema lado a lado, separado das fotografias */
+.skin-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;margin:64px 0 24px;padding:40px 0;border-block:1px solid #b4b1a533}
+.skin-panel-text h3{margin:0 0 16px}
+.skin-panel-text p:last-child{margin:0;font-size:17px}
+.skin-panel .skin-strip{margin:0;max-width:none}
+
+/* Sinais da radiação à superfície, cada um com a sua fotografia */
+.outside-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0 8px}
+.outside-grid{grid-template-rows:auto auto auto;row-gap:14px}
+.outside-grid article{display:grid;grid-template-rows:subgrid;grid-row:span 3;font-size:15.5px;line-height:1.65}
+.outside-grid article>b{display:block;font:400 22px/1.2 var(--serif);color:var(--rad-light,#ece7dd)}
+.sign-photo{margin:6px 0 0}
+.sign-photo img{width:100%;height:240px;object-fit:cover;object-position:center 15%;display:block;border-radius:4px;background:#0006}
+.sign-photo figcaption{margin-top:10px;font-size:13px!important;line-height:1.5}
+.sign-photo .rad-source{display:inline-block;margin-top:4px}
+
+/* Ponte para a célula */
+.cell-bridge{max-width:760px;margin:0 0 90px;padding:34px 38px;border-left:3px solid var(--ember-glow);background:#ffffff08;border-radius:0 6px 6px 0}
+.cell-bridge .rad-kicker{margin-bottom:14px}
+.cell-bridge h3{margin:0 0 16px}
+.cell-bridge p:last-child{margin-bottom:0}
+
+@media (max-width:900px){.skin-panel{grid-template-columns:1fr;gap:28px}.outside-grid{grid-template-columns:1fr;grid-template-rows:none}.outside-grid article{grid-template-rows:none;grid-row:auto;gap:12px}.sign-photo img{height:auto;max-height:420px}}
+@media (max-width:620px){.cell-bridge{padding:24px 22px}}
+
+/* Espaços entre secções do corpo: cada secção tinha 110px em cima e em baixo (220px+ entre duas seguidas). */
+#corpo .rad-block,#corpo .rad-damage,#discriminacao{padding-block:56px}
+#corpo>.rad-block:first-of-type,#exterior{padding-top:96px}
+#corpo .journey-intro{padding-top:56px;padding-bottom:32px}
+#consequencias-psicologicas{margin-top:32px}
+#radiacao-exterior{margin-top:48px}
+#adn .cell-bridge{margin-bottom:64px}
+@media (max-width:700px){#corpo .rad-block,#corpo .rad-damage,#discriminacao{padding-block:44px}}
+
+/* Avaliação Lighthouse: contraste AA nas letras pequenas */
+.bibliography .bib-text small{color:#55574f;opacity:1}
+.ref-n{opacity:1}
+.toll-row small{color:#4d544b}

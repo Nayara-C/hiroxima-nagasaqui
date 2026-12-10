@@ -1,0 +1,86 @@
+{
+  "pageid": 671247,
+  "ns": 6,
+  "title": "File:Nagasaki 1945 - Before and after.jpg",
+  "index": 1,
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 2135195,
+      "width": 1636,
+      "height": 2036,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Nagasaki_1945_-_Before_and_after.jpg/1280px-Nagasaki_1945_-_Before_and_after.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1280,
+      "thumbheight": 1593,
+      "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nagasaki_1945_-_Before_and_after.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Nagasaki_1945_-_Before_and_after.jpg/1280px-Nagasaki_1945_-_Before_and_after.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 1593,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nagasaki_1945_-_Before_and_after.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nagasaki_1945_-_Before_and_after.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Nagasaki_1945_-_Before_and_after.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=671247",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2024-08-02 22:24:01",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Nagasaki 1945 - Before and after",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "PD US Government|Files with no machine-readable author|Files with no machine-readable source|Media missing infobox template|Before and after|Nagasaki in ruins|CC-PD-Mark",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

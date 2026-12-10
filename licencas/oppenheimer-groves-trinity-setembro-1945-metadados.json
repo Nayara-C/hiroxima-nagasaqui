@@ -1,0 +1,82 @@
+{
+  "pageid": 136022688,
+  "ns": 6,
+  "title": "File:Oppenheimer and Groves at the Trinity detonation site.jpg",
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 3357241,
+      "width": 3000,
+      "height": 2014,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg/1280px-Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1280,
+      "thumbheight": 859,
+      "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/9/93/Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg/1280px-Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 859,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/9/93/Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Oppenheimer_and_Groves_at_the_Trinity_detonation_site.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=136022688",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2023-08-15 22:16:58",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Oppenheimer and Groves at the Trinity detonation site",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Leslie Groves|Trinity test|PD LosAlamos|J. Robert Oppenheimer in 1945",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "General Leslie Groves and J. Robert Oppenheimer at the Trinity detonation site.\n<p>September 11, 1945\n</p><p>Collection name: Manhattan Era Photos, 1943-1947; Trinity\n</p><p>LA-UR 17-29169 \n</p>\nImage number: NSRC 799398; 21-00001105",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1945-09-11",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://lanl.photoshelter.com/search/result/I0000X9zGrIx4L3Y\">General Leslie Groves and J. Robert Oppenheimer at the Trinity detonation site, 1945.</a>, Los Alamos National Laboratory",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Los Alamos National Laboratory",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Attribution",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

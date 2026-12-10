@@ -1,0 +1,98 @@
+{
+  "pageid": 50992596,
+  "ns": 6,
+  "title": "File:Los Alamos Main Gate (2).jpg",
+  "index": 2,
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 67857,
+      "width": 540,
+      "height": 410,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Los_Alamos_Main_Gate_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 1280,
+      "thumbheight": 972,
+      "thumbattribs": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Los_Alamos_Main_Gate_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 972
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Los_Alamos_Main_Gate_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Los_Alamos_Main_Gate_(2).jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=50992596",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2016-08-31 00:14:04",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Los Alamos Main Gate (2)",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "PD US Government|CC-PD-Mark|Gatehouses in the United States|Manhattan Project (Los Alamos)",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Main gate at the Los Alamos laboratory",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "circa 1943<div style=\"display: none;\">date QS:P,+1943-00-00T00:00:00Z/9,P1480,Q5727902</div>",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.atomicarchive.com/History/mp/p4s25.shtml\">Atomic Archive</a>.",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "United States Army",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+/* Perguntas para o leitor — um cartão de papel, igual em secções claras e escuras. */
+.checkpoint{padding:48px 24px;display:block}
+.checkpoint-inner{
+ max-width:760px;margin:0 auto;padding:36px 40px;
+ background:var(--paper);color:var(--ink);
+ border:1px solid var(--line);border-top:3px solid var(--ember);
+ box-shadow:0 1px 2px #0000000f,0 20px 40px -28px #00000066;
+}
+.checkpoint-kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;color:var(--ember);margin:0 0 10px}
+.checkpoint h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0 0 8px;color:var(--ink)}
+.checkpoint-note{font-size:15px;color:var(--muted);margin:0 0 24px}
+.quiz-q{padding-top:22px;margin-top:22px;border-top:1px solid var(--line)}
+.quiz-q:first-of-type{margin-top:0}
+.quiz-ask{font-weight:600;font-size:17px;margin:0 0 14px;color:var(--ink)}
+.quiz-options{display:grid;gap:10px}
+.quiz-options button{
+ display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+ font:inherit;font-size:16px;line-height:1.45;color:var(--ink);
+ background:var(--paper-2);border:1px solid transparent;border-radius:6px;padding:12px 16px;cursor:pointer;
+}
+.quiz-options button:hover:not(:disabled){border-color:var(--ink)}
+.quiz-letter{font-family:var(--mono);font-size:13px;text-transform:uppercase;color:var(--muted);padding-top:2px;min-width:1ch}
+.quiz-options button.is-wrong{background:transparent;border-color:var(--line);color:var(--muted);text-decoration:line-through;text-decoration-color:#8a331766}
+.quiz-options button.is-right{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.quiz-options button.is-right .quiz-letter{color:var(--ember-glow)}
+.quiz-options button.is-right .quiz-letter::after{content:" ✓"}
+.quiz-options button:disabled:not(.is-right){opacity:.55;cursor:default}
+.quiz-feedback{margin:12px 0 0;font-size:15.5px;line-height:1.55;min-height:0}
+.quiz-feedback:empty{display:none}
+.quiz-feedback.ok{color:var(--ink);border-left:3px solid var(--ember);padding-left:12px}
+.quiz-feedback.not-yet{color:var(--muted);border-left:3px dashed var(--line);padding-left:12px}
+@media (max-width:700px){
+ .checkpoint{padding:36px 14px}
+ .checkpoint-inner{padding:26px 20px}
+}
+
+/* «Qual escolherias?» nas opções de Truman */
+.option-prompt{font-family:var(--serif);font-size:clamp(20px,2.2vw,24px);line-height:1.3;margin:0 0 18px;max-width:40ch}
+.option-grid.is-choosing .option-doubt{display:none}
+.option-grid.is-choosing .option-card.chosen{background:#f9f6f0;color:var(--ink);border-color:var(--line)}
+.option-grid.is-choosing .option-card.chosen .option-n{color:inherit}
+.option-grid.is-choosing .option-card.chosen>p:not(.option-doubt){visibility:hidden}
+.option-pick{
+ margin-top:auto;align-self:flex-start;font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+ background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:6px 14px;
+}
+.option-pick:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.option-grid:not(.is-choosing) .option-card.picked{outline:2px solid var(--ember);outline-offset:3px}
+.option-result{margin:20px 0 0;font-size:16px;max-width:70ch}
+.option-result:empty{display:none}
+
+/* Pergunta final para pensar */
+.reflection{max-width:760px;margin:48px auto 0;padding:28px 32px;border:1px solid var(--line);border-top:3px solid var(--ember);background:var(--paper)}
+.reflection label{display:block;font-family:var(--serif);font-size:clamp(20px,2.2vw,24px);line-height:1.3;margin-bottom:14px;color:var(--ink)}
+.reflection textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);resize:vertical}
+.reflection .checkpoint-note{margin:10px 0 0}
+
+.reduce-motion .quiz-options button,.reduce-motion .option-pick{transition:none}
+
+/* Abertura: objetivos e tempo de leitura (sobre o fundo escuro do mapa do trabalho) */
+.work-goals{max-width:760px;margin:0 0 34px;padding:24px 0 0;border-top:1px solid #ffffff26}
+.work-goals .eyebrow{color:var(--ember-glow);margin:0 0 12px}
+.work-goals ul{margin:0;padding-left:1.1em;display:grid;gap:8px;font-size:17px;line-height:1.55;color:#dcd7cc}
+.work-goals li::marker{color:var(--ember-glow)}
+.work-time{margin:20px 0 0;font-size:15px;color:#c4c1b7}
+.work-time strong{color:#ece7dd;font-weight:600}
+.work-map-parts .wm-time{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember-glow)}
+
+/* Termos do glossário: abrem a definição sem sair do sítio */
+.gloss{all:unset;cursor:help;color:inherit;font:inherit;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+.gloss:hover{text-decoration-color:currentColor}
+.gloss:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:2px}
+.gloss-pop{
+ position:fixed;inset:auto 16px 24px 16px;margin:0 auto;max-width:520px;
+ padding:16px 18px;border:1px solid var(--line);border-top:3px solid var(--ember);border-radius:4px;
+ background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);text-align:left;
+ box-shadow:0 18px 40px -16px #000000aa;
+}
+.gloss-pop b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:4px}
+.gloss-pop a{display:inline-block;margin-top:8px;font-size:14px;color:var(--ember)}
+.gloss-pop::backdrop{background:transparent}
+
+/* «Saber mais» das notas técnicas */
+.more-note{margin:14px 0 0;max-width:70ch}
+.more-note summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:inline-flex;gap:8px;align-items:center}
+.more-note summary::-webkit-details-marker{display:none}
+.more-note p{font-size:15px;line-height:1.6;opacity:.85;margin:8px 0 0}
+
+/* «1945» gigante: no regresso a agosto o título já diz o ano; fica só nas transições em que o ano conta. */
+.chapter-return .chapter-date{display:none}

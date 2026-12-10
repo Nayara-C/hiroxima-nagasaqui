@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Versão redesenhada — camada de design
+   Carregada depois de todas as outras folhas de estilo.
+   Paleta «papel, carvão e brasa» · Newsreader / Source Sans 3 / IBM Plex Mono
+   Movimento: discreto e com propósito (orientação e resposta ao toque).
+   Tudo o que se move respeita o botão «Movimento» e prefers-reduced-motion.
+   ========================================================================== */
+
+:root{
+ /* Paleta */
+ --paper:#f3efe7;          /* papel de arquivo */
+ --paper-2:#e9e3d7;        /* cartões e blocos sobre papel */
+ --ink:#191b1a;            /* texto principal */
+ --muted:#5d5f59;          /* texto secundário */
+ --line:#d5cfc3;           /* linhas e contornos */
+ --orange:#a9401d;         /* brasa: destaque sobre papel (contraste 5,3:1) */
+ --ember:#a9401d;
+ --ember-glow:#eaa66e;     /* âmbar: destaque sobre fundo escuro (contraste 9:1) */
+ --char:#121413;           /* carvão: fundos escuros */
+ --char-2:#1e2120;
+
+ /* Tipos de letra */
+ --serif:'Newsreader',Georgia,'Times New Roman',serif;
+ --sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+ --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+
+ /* Movimento */
+ --ease-out:cubic-bezier(.22,1,.36,1);      /* chegadas: rápido e depois suave */
+ --ease-in-out:cubic-bezier(.65,0,.35,1);   /* mudanças de estado visíveis */
+ --dur-fast:160ms;
+ --dur:260ms;
+ --dur-slow:700ms;
+
+ interpolate-size:allow-keywords;          /* permite animar «Saber mais» até height:auto */
+}
+
+/* --------------------------------------------------------------------------
+   Tipografia
+   -------------------------------------------------------------------------- */
+body{
+ font-family:var(--sans);
+ font-size:17px;
+ line-height:1.62;
+ -webkit-font-smoothing:antialiased;
+ -moz-osx-font-smoothing:grayscale;
+ text-rendering:optimizeLegibility;
+ font-kerning:normal;
+}
+h1,h2,h3,h4,h5{
+ font-family:var(--serif);
+ font-optical-sizing:auto;
+ font-weight:400;
+ text-wrap:balance;
+}
+main h2{letter-spacing:-.022em}
+main h3,main h4{letter-spacing:-.012em}
+main h2 em,main h3 em{font-style:italic;font-weight:350}
+p,li{text-wrap:pretty}
+.lead,.rad-intro,.witness-lead,.work-map-lead{font-family:var(--serif);font-optical-sizing:auto;font-weight:380;letter-spacing:-.005em}
+
+/* Etiquetas, datas e números: letra de máquina, como num documento de arquivo */
+.eyebrow,main p.eyebrow,main p.rad-kicker,.kicker,.end-label,.memory-label,.km-tag b,
+.timeline-status,.thread-meta,.option-doubt b,.photo-label,.end-date,.mt-time,.mt-when,
+.city-bomb,.bib-parts,.chapter-guide-label{
+ font-family:var(--mono)!important;
+ font-weight:500!important;
+ letter-spacing:.12em!important;
+ font-feature-settings:"zero" 0;
+}
+main p.eyebrow,main p.rad-kicker,.end-label,.memory-label{font-size:11.5px!important}
+.option-n,.wm-n,.city-day,.chapter-date,.rewind-year,.big-year,.city-death-number,.dr-summary strong,#current-year{
+ font-variant-numeric:lining-nums tabular-nums;
+}
+#current-year{font-family:var(--mono);letter-spacing:.08em}
+.city-day span{font-family:var(--mono);font-weight:500;letter-spacing:.14em}
+/* Números das vítimas: em serifa, sem negrito — sóbrio, como numa lápide */
+.city-death-number{font-family:var(--serif)!important;font-weight:400!important;font-optical-sizing:auto;letter-spacing:-.02em}
+
+/* Legendas e créditos: legíveis, discretos */
+figcaption{font-family:var(--sans);font-size:13px!important;line-height:1.55;color:var(--muted)}
+.manhattan figcaption,.rad-section figcaption{color:inherit;opacity:.78}
+
+::selection{background:#eaa66e66;color:var(--ink)}
+
+/* Ligações no texto corrido: sublinhado fino que se completa ao passar */
+main p a:not([class]),footer p a:not([class]),.bib-list a:not([class]){
+ text-decoration:underline;
+ text-decoration-thickness:1px;
+ text-underline-offset:.22em;
+ text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);
+ transition:text-decoration-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out);
+}
+main p a:not([class]):hover,footer p a:not([class]):hover,.bib-list a:not([class]):hover{
+ text-decoration-color:var(--ember);
+}
+.manhattan p a:not([class]):hover,.rad-section p a:not([class]):hover{text-decoration-color:var(--ember-glow)}
+
+/* --------------------------------------------------------------------------
+   Barra de topo e navegação
+   -------------------------------------------------------------------------- */
+.topbar nav a{position:relative;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.topbar nav a::after{
+ content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;
+ transform:scaleX(0);transform-origin:right;transition:transform var(--dur) var(--ease-out);
+}
+.topbar nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.brand{font-family:var(--serif)}
+
+.reading-progress{
+ height:2px;
+ background:linear-gradient(90deg,var(--ember),var(--ember-glow));
+ box-shadow:0 0 10px #eaa66e88;
+}
+
+.chapter-guide a{transition:color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
+.chapter-guide a:hover{color:var(--ember-glow);border-color:var(--ember-glow)}
+
+/* --------------------------------------------------------------------------
+   Resposta ao toque: botões, cartões, «Saber mais»
+   -------------------------------------------------------------------------- */
+button,summary,.button,.km-go a,.work-map-parts a,.map-expand,.motion-dock{
+ transition:background-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out),
+            border-color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out),
+            scale var(--dur-fast) var(--ease-out),opacity var(--dur) var(--ease-out);
+}
+/* Premir: um ligeiro afundar (usa «scale», que não interfere com transform existentes) */
+button:active,.button:active,.km-go a:active,.work-map-parts a:active,.map-expand:active{scale:.97}
+summary:active{scale:.995}
+
+/* Cartões: sobem 2px e ganham sombra suave em vez de contorno */
+.option-card,.end-card,.work-map-parts a,.people-gallery figure,.fn-card{
+ transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out),
+            background-color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out);
+}
+.option-card:hover,.end-card:hover,.fn-card:hover{
+ transform:translateY(-2px);
+ box-shadow:0 1px 2px #1918170f,0 14px 32px -18px #19181740;
+}
+.option-card.chosen:hover{box-shadow:0 1px 2px #0000001f,0 18px 36px -18px #000000a0}
+.work-map-parts a:hover{transform:translateY(-2px)}
+
+/* «Saber mais»: o sinal + roda e o texto abre com suavidade */
+summary>span:last-child{display:inline-block;transition:transform var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
+summary:hover>span:last-child{color:var(--ember)}
+.manhattan summary:hover>span:last-child,.rad-section summary:hover>span:last-child{color:var(--ember-glow)}
+details::details-content{
+ block-size:0;overflow:hidden;
+ transition:block-size 420ms var(--ease-in-out),content-visibility 420ms allow-discrete;
+}
+details[open]::details-content{block-size:auto}
+
+/* Botão de movimento e «Explorar o site» */
+.motion-dock{font-family:var(--mono);letter-spacing:.06em;background:#121413f2;border-color:#ffffff30;backdrop-filter:blur(8px)}
+.motion-dock span{color:var(--ember-glow)}
+
+/* Foco do teclado: anel visível em brasa */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+ outline:2px solid var(--ember);outline-offset:4px;border-radius:2px;
+}
+.manhattan :focus-visible,.rad-section :focus-visible,.work-map :focus-visible{outline-color:var(--ember-glow)}
+
+/* --------------------------------------------------------------------------
+   Entradas ao ler (só onde o site já as tinha: classe .reveal)
+   Opacidade + subida curta + desfocagem leve, curva de saída personalizada.
+   -------------------------------------------------------------------------- */
+.js-motion .reveal{
+ opacity:0;
+ transform:translateY(18px);
+ filter:blur(5px);
+ transition:opacity var(--dur-slow) var(--ease-out),transform 900ms var(--ease-out),filter var(--dur-slow) var(--ease-out);
+}
+.js-motion .reveal.visible{opacity:1;transform:none;filter:none}
+.js-motion .event-copy{transition:opacity var(--dur-slow) var(--ease-out),transform 900ms var(--ease-out)}
+
+/* Títulos de capítulo: entram uma vez, com uma máscara que sobe */
+.js-motion .rd-title{clip-path:inset(0 0 100% 0);transform:translateY(.25em);transition:clip-path 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.js-motion .rd-title.rd-in{clip-path:inset(-.2em -.2em -.3em -.2em);transform:none}
+
+/* Fotografias de arquivo: «revelam-se» uma vez, como numa câmara escura */
+.js-motion img.rd-photo{
+ filter:grayscale(1) sepia(.25) contrast(.8) brightness(1.12) blur(3px);
+ opacity:.55;
+ transition:filter 1.6s var(--ease-out),opacity 1.2s var(--ease-out);
+}
+.js-motion img.rd-photo.rd-in{filter:none;opacity:1}
+
+/* --------------------------------------------------------------------------
+   Movimento reduzido: tudo fica no estado final, nada fica escondido
+   -------------------------------------------------------------------------- */
+.reduce-motion .reveal,.reduce-motion .rd-title,.reduce-motion img.rd-photo{
+ opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;
+}
+.reduce-motion button:active,.reduce-motion .button:active,.reduce-motion summary:active{scale:none}
+.reduce-motion details::details-content{transition:none}
+@media (prefers-reduced-motion:reduce){
+ .reveal,.rd-title,img.rd-photo{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+ details::details-content{transition:none}
+ *{scale:none!important}
+}
+
+@media print{
+ .reveal,.rd-title,img.rd-photo{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+}

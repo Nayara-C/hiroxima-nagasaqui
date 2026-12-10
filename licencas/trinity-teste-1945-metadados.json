@@ -1,0 +1,101 @@
+{
+  "pageid": 63457849,
+  "ns": 6,
+  "title": "File:Trinity Detonation T&B.jpg",
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 230972,
+      "width": 1624,
+      "height": 956,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Trinity_Detonation_T%26B.jpg/1280px-Trinity_Detonation_T%26B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1280,
+      "thumbheight": 753,
+      "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Trinity_Detonation_T%26B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Trinity_Detonation_T%26B.jpg/1280px-Trinity_Detonation_T%26B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 753,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Trinity_Detonation_T%26B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Trinity_Detonation_T%26B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Trinity_Detonation_T%26B.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=63457849",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2021-03-14 23:12:32",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Trinity Detonation T&B",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Mushroom clouds|Trinity test|PD US DOE|Images with extracted images|World War II color photographs of the US Homefront|July 1945 United States photographs|United States photographs taken on 1945-07-16|Colorized images",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Mushroom cloud of 'Gadget' over Trinity, seconds after detonation",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1945-07-16",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<i><a class=\"external text\" href=\"https://en.wikipedia.org/wiki/Trinity_and_Beyond\">Trinity and Beyond: The Atomic Bomb Movie</a></i>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "United States Department of Energy",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

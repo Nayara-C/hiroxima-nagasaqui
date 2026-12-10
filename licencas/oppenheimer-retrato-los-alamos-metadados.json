@@ -1,0 +1,69 @@
+{
+  "section": "oppenheimer",
+  "title": "File:Oppenheimer Los Alamos portrait.jpg",
+  "info": {
+    "size": 61380,
+    "width": 728,
+    "height": 997,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Oppenheimer_Los_Alamos_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Oppenheimer_Los_Alamos_portrait.jpg",
+    "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=63671",
+    "extmetadata": {
+      "DateTime": {
+        "value": "2018-09-16 01:54:59",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Oppenheimer Los Alamos portrait",
+        "source": "mediawiki-metadata"
+      },
+      "CommonsMetadataExtension": {
+        "value": 1.2,
+        "source": "extension",
+        "hidden": ""
+      },
+      "Categories": {
+        "value": "PD LosAlamos|J. Robert Oppenheimer in 1944",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "Assessments": {
+        "value": "",
+        "source": "commons-categories",
+        "hidden": ""
+      },
+      "ImageDescription": {
+        "value": "Portrait of <a href=\"//commons.wikimedia.org/wiki/J._Robert_Oppenheimer\" title=\"J. Robert Oppenheimer\">J. Robert Oppenheimer</a> from Los Alamos.",
+        "source": "commons-desc-page"
+      },
+      "DateTimeOriginal": {
+        "value": "circa 1944<div style=\"display: none;\">date QS:P,+1944-00-00T00:00:00Z/9,P1480,Q5727902</div>/5",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "Charles Thorpe and Steven Shapin, \"Who was J. Robert Oppenheimer? Charisma and Complex Organization,\" <i>Social Studies of Science, 30:4</i> (Aug 2000), 545-590. Primary source for the photograph: Los Alamos National Laboratory.",
+        "source": "commons-desc-page"
+      },
+      "Artist": {
+        "value": "Los Alamos National Laboratory",
+        "source": "commons-desc-page"
+      },
+      "Permission": {
+        "value": "<table class=\"layouttemplate licensetpl\" lang=\"en\" dir=\"ltr\" cellpadding=\"0\" style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-success-subtle, #dff2eb); color: var(--color-base, #202122); border-width: var(--border-width-thick, 2px); border-style: solid; border-color: var(--border-color-success, #099979); border-spacing: 8px; box-sizing: border-box;\">\n<tbody><tr>\n<td style=\"width:90px;\" rowspan=\"3\"><span typeof=\"mw:File\"><span title=\"©\"><img alt=\"©\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Green_copyright.svg/120px-Green_copyright.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Green_copyright.svg/250px-Green_copyright.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"197\" data-file-height=\"197\"></span></span>\n</td>\n<td>This image comes from <b><a href=\"//commons.wikimedia.org/wiki/Los_Alamos_National_Laboratory\" title=\"Los Alamos National Laboratory\">Los Alamos National Laboratory</a></b>, a national laboratory privately operated under contract from the <a href=\"https://en.wikipedia.org/wiki/United_States_Department_of_Energy\" class=\"extiw\" title=\"w:United States Department of Energy\">United States Department of Energy</a> by <a href=\"https://en.wikipedia.org/wiki/Los_Alamos_National_Security\" class=\"extiw\" title=\"w:Los Alamos National Security\">Los Alamos National Security, LLC</a> between October 1, 2007 and October 31, 2018.  LANL allowed anyone to use it for <b>any purpose, provided that</b> the copyright holder is properly attributed. Redistribution, derivative work, commercial use, and all other use is permitted. LANL <b>requires</b> the following text be used when crediting images to it: (<a rel=\"nofollow\" class=\"external text\" href=\"http://www.lanl.gov/misc/copyright.html\">link</a>)\n<hr>\n<p><i>Unless otherwise indicated, this information has been authored by an employee or employees of the Los Alamos National Security, LLC (LANS), operator of the Los Alamos National Laboratory under Contract No. DE-AC52-06NA25396 with the U.S. Department of Energy. The U.S. Government has rights to use, reproduce, and distribute this information. The public may copy and use this information without charge, provided that this Notice and any statement of authorship are reproduced on all copies. Neither the Government nor LANS makes any warranty, express or implied, or assumes any liability or responsibility for the use of this information.</i>\n</p>\n</td>\n<td><span typeof=\"mw:File\"><a href=\"//commons.wikimedia.org/wiki/File:Los_Alamos_National_Laboratory_logo_2001-2021.svg\" class=\"mw-file-description\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Los_Alamos_National_Laboratory_logo_2001-2021.svg/250px-Los_Alamos_National_Laboratory_logo_2001-2021.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"125\" height=\"57\" class=\"mw-file-element\" data-file-width=\"475\" data-file-height=\"218\"></a></span>\n<p><span class=\"licensetpl_short\" style=\"display:none;\">Attribution</span>\n</p>\n</td></tr></tbody></table>",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseShortName": {
+        "value": "Attribution",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+      }
+    }
+  }
+}

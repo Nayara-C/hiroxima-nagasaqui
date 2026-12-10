@@ -1,0 +1,102 @@
+{
+  "pageid": 12375583,
+  "ns": 6,
+  "title": "File:Hanford B-Reactor Area 1944.jpg",
+  "index": 1,
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 354903,
+      "width": 1320,
+      "height": 993,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hanford_B-Reactor_Area_1944.jpg/1280px-Hanford_B-Reactor_Area_1944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1280,
+      "thumbheight": 963,
+      "responsiveUrls": {
+        "2": "https://upload.wikimedia.org/wikipedia/commons/5/55/Hanford_B-Reactor_Area_1944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hanford_B-Reactor_Area_1944.jpg/1280px-Hanford_B-Reactor_Area_1944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "decoding": "async",
+        "loading": "lazy",
+        "width": 1280,
+        "height": 963,
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/5/55/Hanford_B-Reactor_Area_1944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Hanford_B-Reactor_Area_1944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Hanford_B-Reactor_Area_1944.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=12375583",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2010-12-19 15:04:55",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Hanford B-Reactor Area 1944",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "PD US Army|Hanford B Reactor|Construction of nuclear reactors",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "\"100-B REACTOR AND WATER TREATMENT AREA.\" B Reactor is at center.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1944-06-02",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "National Archives and Records Administration <a rel=\"nofollow\" class=\"external text\" data-mw-original-href=\"http://catalog.archives.gov/id/7260603\" href=\"https://catalog.archives.gov/id/7260603\">7260603</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "US Army Corps of Engineers",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizar o site</title>
+<style>
+/* VOICE: calmo, de oficina de montagem; IDEA: mesa de montagem de um livro — folhas soltas que se arrumam
+   PICTURE: as miniaturas reais de cada parte do site; COLOUR/TYPE: verde-escuro, creme e cobre do site, Georgia + system-ui
+   LAYOUT: barra de ações em cima, tabuleiro de cartões, gaveta em baixo */
+:root{--bg:#0e1a16;--panel:#15251f;--line:#a8bca333;--ink:#ece6d8;--muted:#a9b8ad;--cu:#e3ac80;--h:#e3ac80;--c:#8fc0aa;--v:#d9cbb0;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+header.top{padding:34px max(4vw,16px) 18px;max-width:1500px;margin:auto}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.05;margin:0 0 10px}
+.how{color:var(--muted);max-width:760px;margin:0}
+.how b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:0;z-index:20;background:#0e1a16f2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1500px;margin:auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.count{margin-right:auto;color:var(--muted);font-size:14px}
+.count b{color:var(--ink)}
+.btn{min-height:44px;padding:0 18px;border-radius:30px;border:1px solid #a8bca366;background:transparent;color:var(--ink);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#ffffff10}
+.btn.main{background:var(--cu);border-color:var(--cu);color:#0e1a16;font-weight:600}
+.btn.main:hover{background:#efc29c}
+.btn:focus-visible,.card:focus-visible,.ic:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);max-width:1500px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+main{max-width:1500px;margin:auto;padding:16px max(4vw,16px) 120px}
+.zone-title{font-family:var(--serif);font-weight:400;font-size:26px;margin:26px 0 12px;display:flex;align-items:baseline;gap:12px}
+.zone-title small{font:14px system-ui;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;min-height:140px;padding:4px;border-radius:10px}
+.drawer{background:#ffffff06;border:1px dashed #a8bca355;padding:14px}
+.drawer:empty::before{content:"Arrasta para aqui os blocos que não queres no site (ou usa o botão «Gaveta»).";color:var(--muted);font-size:14px;grid-column:1/-1;align-self:center;text-align:center}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;transition:transform .15s,box-shadow .15s,opacity .15s}
+.card:hover{box-shadow:0 10px 26px -14px #000;transform:translateY(-2px)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pc)}
+.card[data-parte="História"]{--pc:var(--h)}.card[data-parte="Corpo"]{--pc:var(--c)}.card[data-parte="Vidas"]{--pc:var(--v)}
+.thumb{aspect-ratio:16/10;background:#0b1512 center top/cover no-repeat;border-bottom:1px solid var(--line);cursor:grab;position:relative}
+.thumb:active{cursor:grabbing}
+.n{position:absolute;left:10px;top:10px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#0e1a16e6;color:var(--ink);font:600 15px system-ui;display:grid;place-items:center;border:1px solid var(--pc)}
+.drawer .n{display:none}
+.tag{position:absolute;right:10px;top:10px;font:600 11px system-ui;padding:4px 9px;border-radius:20px;background:var(--pc);color:#0e1a16}
+.body{padding:12px 14px 12px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2;margin:0}
+.body p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.tools{display:flex;gap:6px;padding:0 10px 10px 14px;flex-wrap:wrap}
+.ic{min-width:38px;height:38px;border-radius:19px;border:1px solid #a8bca344;background:transparent;color:var(--ink);font-size:13px;padding:0 10px}
+.ic:hover{background:#ffffff12}
+.ic.on{background:var(--cu);color:#0e1a16;border-color:var(--cu)}
+.note{display:none;margin:0 10px 12px 14px}
+.note.open{display:block}
+.note textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid #a8bca355;background:#0b1512;color:var(--ink);font:15px/1.45 system-ui;padding:8px 10px;resize:vertical}
+.has-note .ic.nota{border-color:var(--cu);color:var(--cu)}
+.ghost{position:fixed;z-index:100;pointer-events:none;opacity:.92;transform:rotate(2deg) scale(1.03);box-shadow:0 24px 50px -12px #000c}
+.ph{border:2px dashed var(--cu);border-radius:10px;background:#e3ac8012;min-height:200px}
+.dragging{opacity:.25}
+.out{display:none;position:fixed;inset:0;z-index:200;background:#000a;place-items:center;padding:16px}
+.out.open{display:grid}
+.out-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:760px;width:100%;padding:22px}
+.out-box h2{font-family:var(--serif);font-weight:400;margin:0 0 8px;font-size:28px}
+.out-box textarea{width:100%;height:46vh;background:#0b1512;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px}
+.out-box .row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--cu);color:#0e1a16;font-weight:600;padding:10px 18px;border-radius:30px;transition:.25s;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:600px){.board{grid-template-columns:1fr 1fr;gap:10px}.body h3{font-size:16px}.body p{display:none}.tools .ic{min-width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.card,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Organizar o site</h1>
+  <p class="how"><b>Arrasta</b> os blocos para mudar a ordem (ou usa ↑ ↓). Manda para a <b>gaveta</b> o que não queres. Escreve uma <b>nota</b> num bloco se quiseres mudar alguma coisa nele. Depois carrega em <b>Ver como fica</b> — e, quando gostares, em <b>Enviar ao Claude</b>.</p>
+</header>
+<div class="bar"><div class="bar-in">
+  <span class="count" id="count"></span>
+  <button class="btn" id="reset" type="button">Repor ordem original</button>
+  <a class="btn" id="preview" href="index.html" target="_blank" rel="noopener">Ver como fica ↗</a>
+  <button class="btn main" id="send" type="button">Enviar ao Claude</button>
+</div></div>
+<div class="legend"><span><i style="background:var(--h)"></i>História</span><span><i style="background:var(--c)"></i>Corpo</span><span><i style="background:var(--v)"></i>Vidas</span><span>Clica na imagem de um bloco para o ver no site.</span></div>
+<main>
+  <h2 class="zone-title">O meu site <small>de cima para baixo, como o leitor o vai ler</small></h2>
+  <div class="board" id="site" aria-label="Blocos no site, por ordem"></div>
+  <h2 class="zone-title">Gaveta <small>fica fora do site</small></h2>
+  <div class="board drawer" id="drawer" aria-label="Blocos retirados"></div>
+</main>
+<div class="out" id="out" role="dialog" aria-modal="true" aria-labelledby="out-title"><div class="out-box">
+  <h2 id="out-title">A tua organização</h2>
+  <p class="how">Copia este texto e cola-o na conversa com o Claude. Ele reconstrói o site nesta ordem e corrige as ligações entre as partes.</p>
+  <textarea id="out-text" readonly></textarea>
+  <div class="row"><button class="btn" id="close" type="button">Fechar</button><button class="btn main" id="copy" type="button">Copiar texto</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const BLOCOS=/*BLOCOS*/[];
+const byId=Object.fromEntries(BLOCOS.map(b=>[b.id,b]));
+const KEY='organizar-site-v1';
+const siteEl=document.getElementById('site'),drawerEl=document.getElementById('drawer');
+let state=load();
+
+function load(){
+  const base={site:BLOCOS.map(b=>b.id),drawer:[],notes:{}};
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&Array.isArray(s.site)){const known=new Set([...s.site,...s.drawer]);
+      BLOCOS.forEach(b=>{if(!known.has(b.id))s.site.push(b.id)});
+      s.site=s.site.filter(i=>byId[i]);s.drawer=(s.drawer||[]).filter(i=>byId[i]);s.notes=s.notes||{};return s}}catch(e){}
+  return base;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function card(id,i,inDrawer){
+  const b=byId[id],note=state.notes[id]||'';
+  return `<article class="card${note?' has-note':''}" data-id="${esc(id)}" data-parte="${esc(b.parte)}" tabindex="0" aria-label="${esc(b.titulo)}">
+  <div class="thumb" style="background-image:url('organizador/miniaturas/${esc(id)}.jpg')" title="Arrasta para mudar de lugar · clica para ver no site"><span class="n">${i+1}</span><span class="tag">${esc(b.parte)}</span></div>
+  <div class="body"><h3>${esc(b.titulo)}</h3><p>${esc(b.resumo)}</p></div>
+  <div class="tools">
+    ${inDrawer?'':`<button class="ic" data-act="up" type="button" aria-label="Subir">↑</button><button class="ic" data-act="down" type="button" aria-label="Descer">↓</button>`}
+    <button class="ic" data-act="drawer" type="button">${inDrawer?'Repor no site':'Gaveta'}</button>
+    <button class="ic nota" data-act="note" type="button">Nota</button>
+  </div>
+  <div class="note${note?' open':''}"><textarea data-note="${esc(id)}" placeholder="O que queres mudar neste bloco?">${esc(note)}</textarea></div>
+  </article>`;
+}
+function render(){
+  siteEl.innerHTML=state.site.map((id,i)=>card(id,i,false)).join('');
+  drawerEl.innerHTML=state.drawer.map((id,i)=>card(id,i,true)).join('');
+  document.getElementById('count').innerHTML=`<b>${state.site.length}</b> blocos no site · <b>${state.drawer.length}</b> na gaveta`;
+  document.getElementById('preview').href='index.html?ordem='+encodeURIComponent(state.site.join(','));
+  save();
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+
+function move(id,dir){const i=state.site.indexOf(id),j=i+dir;if(i<0||j<0||j>=state.site.length)return;
+  state.site.splice(i,1);state.site.splice(j,0,id);render();
+  const c=siteEl.querySelector(`[data-id="${CSS.escape(id)}"] [data-act="${dir<0?'up':'down'}"]`);if(c)c.focus()}
+function toggleDrawer(id){
+  if(state.site.includes(id)){state.site=state.site.filter(x=>x!==id);state.drawer.push(id);toast('Foi para a gaveta')}
+  else{state.drawer=state.drawer.filter(x=>x!==id);state.site.push(id);toast('Voltou para o fim do site')}
+  render()}
+
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-act]');if(!btn)return;
+  const id=btn.closest('.card').dataset.id,act=btn.dataset.act;
+  if(act==='up')move(id,-1);else if(act==='down')move(id,1);
+  else if(act==='drawer')toggleDrawer(id);
+  else if(act==='note'){const n=btn.closest('.card').querySelector('.note');n.classList.toggle('open');if(n.classList.contains('open'))n.querySelector('textarea').focus()}
+});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-note]');if(!t)return;
+  const id=t.dataset.note;if(t.value.trim())state.notes[id]=t.value;else delete state.notes[id];
+  t.closest('.card').classList.toggle('has-note',!!t.value.trim());save()});
+
+/* Arrastar (rato e dedo) */
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  const th=e.target.closest('.thumb');if(!th||e.button>0)return;
+  const c=th.closest('.card');drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,moved:false};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+    drag.moved=true;const r=drag.c.getBoundingClientRect();
+    drag.dx=e.clientX-r.left;drag.dy=e.clientY-r.top;
+    drag.g=drag.c.cloneNode(true);drag.g.classList.add('ghost');drag.g.style.width=r.width+'px';document.body.appendChild(drag.g);
+    drag.ph=document.createElement('div');drag.ph.className='ph';drag.ph.style.height=r.height+'px';
+    drag.c.after(drag.ph);drag.c.classList.add('dragging');drag.c.style.display='none'}
+  e.preventDefault();
+  drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
+  const under=document.elementFromPoint(e.clientX,e.clientY);
+  const board=under&&under.closest('.board');const over=under&&under.closest('.card');
+  if(over&&over!==drag.c){const r=over.getBoundingClientRect();
+    if(e.clientX<r.left+r.width/2)over.before(drag.ph);else over.after(drag.ph)}
+  else if(board&&!over&&!board.contains(drag.ph))board.appendChild(drag.ph);
+  if(e.clientY<70)scrollBy(0,-14);else if(e.clientY>innerHeight-70)scrollBy(0,14);
+},{passive:false});
+function endDrag(){
+  if(!drag)return;const d=drag;drag=null;
+  if(!d.moved){location.href='index.html?foco='+encodeURIComponent(d.id);return}
+  d.g.remove();const board=d.ph.parentElement;
+  const before=[...board.children].filter(x=>x!==d.c);const idx=before.indexOf(d.ph);d.ph.remove();
+  state.site=state.site.filter(x=>x!==d.id);state.drawer=state.drawer.filter(x=>x!==d.id);
+  const list=board===drawerEl?state.drawer:state.site;
+  const ids=before.filter(x=>x.classList&&x.classList.contains('card')).map(x=>x.dataset.id);
+  const pos=before.slice(0,idx).filter(x=>x.classList&&x.classList.contains('card')).length;
+  list.splice(pos,0,d.id);render();
+}
+document.addEventListener('pointerup',endDrag);
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null;render()});
+
+document.getElementById('reset').addEventListener('click',()=>{
+  if(state._undo){state=state._undo;toast('Desfeito');render();return}
+  const undo=JSON.parse(JSON.stringify(state));state={site:BLOCOS.map(b=>b.id),drawer:[],notes:state.notes,_undo:undo};
+  render();toast('Ordem original reposta — carrega outra vez para desfazer');setTimeout(()=>{delete state._undo},6000)});
+
+function report(){
+  const L=['ORGANIZAÇÃO DO SITE (Nayara)','','ORDEM NO SITE:'];
+  state.site.forEach((id,i)=>{const b=byId[id];L.push(`${i+1}. [${b.parte}] ${b.titulo}  (${id})`);if(state.notes[id])L.push(`   ✎ ${state.notes[id].trim().replace(/\n/g,' ')}`)});
+  L.push('','NA GAVETA (tirar do site):');
+  if(!state.drawer.length)L.push('— nenhum');
+  state.drawer.forEach(id=>{const b=byId[id];L.push(`- ${b.titulo}  (${id})`);if(state.notes[id])L.push(`   ✎ ${state.notes[id].trim().replace(/\n/g,' ')}`)});
+  return L.join('\n');
+}
+const out=document.getElementById('out');
+document.getElementById('send').addEventListener('click',()=>{document.getElementById('out-text').value=report();out.classList.add('open');document.getElementById('copy').focus()});
+document.getElementById('close').addEventListener('click',()=>out.classList.remove('open'));
+out.addEventListener('click',e=>{if(e.target===out)out.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')out.classList.remove('open')});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('out-text');
+  try{await navigator.clipboard.writeText(t.value);toast('Copiado! Cola na conversa.')}
+  catch(err){t.focus();t.select();try{document.execCommand('copy');toast('Copiado! Cola na conversa.')}catch(e2){toast('Seleciona o texto e copia (Cmd+C)')}}
+});
+render();
+}
+</script>
+</body>
+</html>
