@@ -77,9 +77,7 @@ const openingSection=document.querySelector('.film-opening');
 function finishOpening(){
  const b=openingSection.getBoundingClientRect();
  openingSection.classList.add('finished');
- if(b.top<=0&&b.bottom>Math.min(innerHeight,b.height)*.55){
-  setTimeout(()=>document.querySelector('#pergunta').scrollIntoView({behavior:reduced?'instant':'smooth'}),reduced?0:700);
- }
+ // A descida até 1931 está em ajustes.js.
 }
 openingFilm.addEventListener('ended',finishOpening);
 openingFilm.addEventListener('play',()=>openingSection.classList.remove('finished'));

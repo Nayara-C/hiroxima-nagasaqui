@@ -156,5 +156,6 @@ def apply_adjustments(page):
     assert page.count(old) == 1
     page = page.replace(old, '<article class="journey-step journey-lead" data-step="0"><div><p class="rad-kicker">Atravessar a pele</p>', 1)
 
-    page = page.replace('</head>', '<link rel="stylesheet" href="site/ajustes.css?v=3"><script src="site/ajustes.js?v=1" defer></script></head>', 1)
+    page = page.replace('src="site/app.js"', 'src="site/app.js?v=2"', 1)
+    page = page.replace('</head>', '<link rel="stylesheet" href="site/ajustes.css?v=3"><script src="site/ajustes.js?v=2" defer></script></head>', 1)
     return page
