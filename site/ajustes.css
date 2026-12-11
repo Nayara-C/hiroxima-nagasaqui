@@ -125,3 +125,53 @@
 /* Assinatura do trabalho, no fim da página */
 .site-signature{padding:32px 0;margin-top:40px;border-top:1px solid var(--line)}
 .site-signature .work-identity{margin:0;color:var(--muted);font-size:15px}
+
+/* Mapa do Japão (mapa.py) */
+.japan-map{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:20px 0 90px;margin-bottom:60px;border-bottom:1px solid var(--line)}
+.japan-map h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1.05;margin:10px 0 22px}
+.japan-map h2 em{color:var(--ember)}
+.japan-map .lead{margin:0 0 26px}
+.japan-facts{margin:0;display:grid;gap:18px}
+.japan-facts div{padding-top:16px;border-top:1px solid var(--line)}
+.japan-facts dt{font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px}
+.japan-facts dd{margin:6px 0 0;font-size:16.5px;line-height:1.55;color:var(--muted)}
+.jp-key{width:14px;height:14px;border-radius:3px;display:inline-block}
+.jp-key-hiro{background:#c2532a}.jp-key-naga{background:#7a3a8c}
+.japan-note{margin:22px 0 0;font-size:14.5px;color:var(--muted)}
+.japan-fig figcaption{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.japan-fig svg{max-height:82vh}
+.jp-land{fill:#dcd5c7;stroke:#c3baa9;stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.jp-sea text{font:500 13px var(--mono);letter-spacing:.2em;fill:#8f8a7e}
+.jp-island text{font:italic 14px var(--sans);fill:#6b6c66}
+.jp-dot{fill:#191b1a}
+.jp-frame{fill:none;stroke:#191b1a;stroke-width:1.4}
+.jp-leader{fill:none;stroke:#191b1a;stroke-width:.8;stroke-dasharray:3 4;opacity:.55}
+.jp-inset-bg{fill:#f8f5ef}
+.jp-inset-frame{fill:none;stroke:#191b1a;stroke-width:1.4}
+.jp-inset-label{font:500 11px var(--mono);letter-spacing:.14em;fill:#8f8a7e}
+.jp-zone{stroke:#fff;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.jp-hiro{fill:#c2532a}.jp-naga{fill:#7a3a8c}
+.jp-route{fill:none;stroke:#191b1a;stroke-width:1.6;stroke-dasharray:5 6;opacity:.7}
+.jp-km{font:500 14px var(--mono);fill:#191b1a}
+.jp-tokyo circle{fill:#5d5f59}.jp-tokyo text{font:500 15px var(--sans);fill:#5d5f59}
+.jp-city circle{fill:#191b1a;stroke:#fff;stroke-width:2}
+.jp-city .jp-ring{fill:none;stroke:#191b1a;stroke-width:1.5;opacity:.5}
+.jp-city text{font:600 19px var(--sans);fill:#191b1a;paint-order:stroke;stroke:#f3efe7;stroke-width:4px}
+.jp-city .jp-date{font:500 12.5px var(--mono);letter-spacing:.08em;fill:var(--ember)}
+@keyframes jp-zone{from{opacity:0}to{opacity:1}}
+@keyframes jp-route{from{stroke-dashoffset:300;opacity:0}to{stroke-dashoffset:0;opacity:.7}}
+@keyframes jp-pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes jp-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.anim-ready.japan-fig:not(.is-playing) :is(.jp-zone,.jp-route,.jp-city,.jp-km,.jp-inset,.jp-leader){opacity:0}
+.japan-fig.is-playing :is(.jp-inset,.jp-leader){animation:jp-zone .7s ease-out .1s both}
+.japan-fig.is-playing .jp-hiro{animation:jp-zone .8s ease-out .3s both}
+.japan-fig.is-playing .jp-c1{animation:jp-pop .5s ease-out .7s both}
+.japan-fig.is-playing .jp-naga{animation:jp-zone .8s ease-out 1.4s both}
+.japan-fig.is-playing .jp-c2{animation:jp-pop .5s ease-out 1.8s both}
+.japan-fig.is-playing .jp-route{animation:jp-route 1.2s ease-out 2.3s both}
+.japan-fig.is-playing .jp-km{animation:jp-zone .5s ease-out 3.2s both}
+.japan-fig.is-playing .jp-ring{animation:jp-ring 2.2s ease-out 3.4s 2}
+.reduce-motion .japan-fig :is(.jp-zone,.jp-route,.jp-city,.jp-km,.jp-inset,.jp-leader){opacity:1!important}
+@media (prefers-reduced-motion:reduce){.japan-fig :is(.jp-zone,.jp-route,.jp-city,.jp-km,.jp-inset,.jp-leader){opacity:1!important}}
+@media (max-width:860px){.japan-map{grid-template-columns:1fr;padding-bottom:60px}.japan-fig svg{max-height:none}}
+.japan-fig svg g[transform]{transform-box:view-box;transform-origin:0 0}

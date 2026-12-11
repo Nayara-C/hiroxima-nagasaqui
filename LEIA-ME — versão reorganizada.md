@@ -74,3 +74,4 @@ Abrir `Abrir site.command` (ou `index.html`). Depois de editar, regenerar com `p
 - **Retirado:** a legenda dos tipos de evidência, a tabela «Ler o relato com o que aprendemos» e a nota «O limite do relato», e a pergunta «Para pensar».
 - **Assinatura** («Um trabalho de Nayara · História» e o objetivo) passou para o fim da página.
 - O texto «Por baixo da superfície» está maior.
+- **Mapa do Japão** (`site/mapa.py`, dados em `site/japao-mapa.json`): antes de Hiroxima, a secção «Onde ficam as duas cidades» mostra o Japão com as províncias de Hiroxima e Nagasáqui destacadas, o hipocentro de cada bomba, Tóquio como referência e um detalhe ampliado da zona. Contornos: Global Map Japan (GSI), via dataofjapan/land — para uso não comercial, basta indicar a fonte (já está na legenda).
