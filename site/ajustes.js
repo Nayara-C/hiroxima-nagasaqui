@@ -85,6 +85,9 @@
     film.muted = false;
     film.play().catch(() => { film.muted = true; film.play().catch(() => {}); unmuteLater(); });
   }
+  // Perto do ecrã, a animação começa a descarregar-se.
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) film.preload = 'auto'; }),
+    { rootMargin: '150px 0px' }).observe(opening);
   new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting && !started && !reduced()) start(false);
   }), { threshold: 0.6 }).observe(film);
@@ -92,8 +95,8 @@
   film.addEventListener('click', () => { film.muted = false; });
   const intro = document.querySelector('#introducao video');
   if (!intro) return;
-  // Ao carregar o vídeo de introdução, a animação de abertura pára.
-  intro.addEventListener('play', () => film.pause());
+  // Ao carregar o vídeo de introdução, a animação de abertura pára e começa a descarregar-se.
+  intro.addEventListener('play', () => { film.pause(); film.preload = 'auto'; });
   // Quando a introdução acaba, a página desce até à animação e ela começa.
   intro.addEventListener('ended', () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});

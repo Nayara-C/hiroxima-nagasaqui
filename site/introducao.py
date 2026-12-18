@@ -28,4 +28,8 @@ def apply_intro(page):
     # O vídeo abre o site, antes da animação do bombardeamento.
     anchor = '<section class="film-opening'
     assert page.count(anchor) == 1
+    # A animação já não é a primeira coisa: só se descarrega quando é precisa (ajustes.js).
+    film = 'id="opening-film" muted playsinline preload="auto"'
+    assert page.count(film) == 1
+    page = page.replace(film, 'id="opening-film" muted playsinline preload="metadata"', 1)
     return page.replace(anchor, SECTION + anchor, 1)
