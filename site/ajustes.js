@@ -16,14 +16,13 @@
 })();
 
 // Abertura: quando a animação acaba, a página desce sozinha — «Como chegámos aqui?»,
-// os anos a recuar de 1945 a 1931 — até ao vídeo de introdução.
+// os anos a recuar de 1945 a 1931 — até «Antes de agosto, 1931».
 // Pára logo que o leitor mexe na página (roda, toque, teclado ou clique).
 (() => {
   const film = document.querySelector('#opening-film');
   const opening = document.querySelector('.film-opening');
   const question = document.querySelector('#pergunta');
-  // Pára no vídeo de introdução (que não começa sozinho: tem som).
-  const target = document.querySelector('#introducao') || document.querySelector('#contexto');
+  const target = document.querySelector('#contexto');
   if (!film || !opening || !question || !target) return;
   const reduced = () => document.documentElement.classList.contains('reduce-motion') ||
     matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,4 +61,19 @@
       }, 1800));
     }, 700);
   });
+})();
+
+// A animação de abertura começa sozinha (sem som) quando chega ao ecrã, uma vez.
+(() => {
+  const film = document.querySelector('#opening-film');
+  if (!film) return;
+  const reduced = () => document.documentElement.classList.contains('reduce-motion') ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let started = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !started && !reduced()) { started = true; film.play().catch(() => {}); }
+  }), { threshold: 0.6 }).observe(film);
+  // Ao carregar o vídeo de introdução, a animação de abertura pára.
+  const intro = document.querySelector('#introducao video');
+  if (intro) intro.addEventListener('play', () => film.pause());
 })();

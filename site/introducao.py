@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Vídeo de introdução da autora, antes de «O que vais encontrar»."""
+"""Vídeo de introdução da autora, no início do site (substitui «O que vais encontrar»)."""
 
 TEXT = [
     'Olá, sou a Nayara e o meu trabalho é sobre as bombas atómicas de Hiroxima e Nagasáqui.',
@@ -10,11 +10,11 @@ TEXT = [
 ]
 
 SECTION = ('<section class="intro-video" id="introducao" aria-labelledby="introducao-titulo"><div class="intro-video-inner">'
-           '<p class="eyebrow">INTRODUÇÃO</p><h2 id="introducao-titulo">Porque escolhi<br><em>este tema.</em></h2>'
+           '<p class="eyebrow">HIROXIMA E NAGASÁQUI · INTRODUÇÃO</p><h2 id="introducao-titulo">Porque escolhi<br><em>este tema.</em></h2>'
            '<figure class="intro-video-frame"><video controls playsinline preload="metadata" '
-           'poster="assets/videos/introducao/introducao-poster.jpg" width="1080" height="720" '
+           'poster="assets/videos/introducao/introducao-poster.jpg?v=2" width="1080" height="720" '
            'aria-label="Vídeo de introdução: a Nayara explica o tema, o formato e os objetivos do trabalho">'
-           '<source src="assets/videos/introducao/introducao.mp4" type="video/mp4">'
+           '<source src="assets/videos/introducao/introducao.mp4?v=2" type="video/mp4">'
            'O navegador não consegue mostrar o vídeo.</video>'
            '<figcaption>Cerca de 50 segundos · com som</figcaption></figure>'
            '<details class="intro-video-text"><summary>Ler o que digo no vídeo</summary>'
@@ -23,6 +23,11 @@ SECTION = ('<section class="intro-video" id="introducao" aria-labelledby="introd
 
 
 def apply_intro(page):
-    anchor = '<section class="work-map"'
+    import re
+    # Sai «O que vais encontrar»: o vídeo já explica o tema e os objetivos.
+    page, n = re.subn(r'<section class="work-map".*?</section>', '', page, count=1, flags=re.S)
+    assert n == 1
+    # O vídeo abre o site, antes da animação do bombardeamento.
+    anchor = '<section class="film-opening'
     assert page.count(anchor) == 1
     return page.replace(anchor, SECTION + anchor, 1)

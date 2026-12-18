@@ -88,7 +88,7 @@ const filmVisibility=new IntersectionObserver(entries=>entries.forEach(e=>{
 filmVisibility.observe(openingSection);
 toggles.forEach(t=>t.addEventListener('click',()=>{if(reduced)openingFilm.pause();}));
 media.addEventListener('change',()=>{if(media.matches)openingFilm.pause();});
-if(!reduced&&(!location.hash||location.hash==='#inicio'))openingFilm.play().catch(()=>{});
+// Começa quando aparece no ecrã (ajustes.js): o vídeo de introdução vem antes.
 
 function toggleFilm(){if(openingFilm.paused){if(openingFilm.ended)openingFilm.currentTime=0;openingFilm.play().catch(()=>{});}else openingFilm.pause();}
 openingFilm.addEventListener('click',toggleFilm);
