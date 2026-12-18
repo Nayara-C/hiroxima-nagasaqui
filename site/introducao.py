@@ -17,9 +17,7 @@ SECTION = ('<section class="intro-video" id="introducao" aria-labelledby="introd
            '<source src="assets/videos/introducao/introducao.mp4?v=2" type="video/mp4">'
            'O navegador não consegue mostrar o vídeo.</video>'
            '<figcaption>Cerca de 50 segundos · com som</figcaption></figure>'
-           '<details class="intro-video-text"><summary>Ler o que digo no vídeo</summary>'
-           + ''.join(f'<p>{t}</p>' for t in TEXT) +
-           '</details></div></section>')
+           '</div></section>')
 
 
 def apply_intro(page):

@@ -160,6 +160,8 @@ def apply_adjustments(page):
     page = apply_intro(page)
     from mapa import apply_map
     page = apply_map(page)
+    from conclusao import apply_conclusion
+    page = apply_conclusion(page)
     page = page.replace('src="site/app.js"', 'src="site/app.js?v=3"', 1)
-    page = page.replace('</head>', '<link rel="stylesheet" href="site/ajustes.css?v=7"><script src="site/ajustes.js?v=4" defer></script></head>', 1)
+    page = page.replace('</head>', '<link rel="stylesheet" href="site/ajustes.css?v=7"><script src="site/ajustes.js?v=5" defer></script></head>', 1)
     return page
