@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Vídeo de conclusão da autora, antes da conclusão escrita, no fim do site."""
+"""Vídeo de conclusão da autora, depois da conclusão escrita, antes do glossário."""
 
 SECTION = ('<section class="intro-video outro-video" id="conclusao-video" aria-labelledby="conclusao-video-titulo"><div class="intro-video-inner">'
            '<p class="eyebrow">HIROXIMA E NAGASÁQUI · CONCLUSÃO</p><h2 id="conclusao-video-titulo">O que <em>concluí.</em></h2>'
@@ -13,6 +13,6 @@ SECTION = ('<section class="intro-video outro-video" id="conclusao-video" aria-l
 
 
 def apply_conclusion(page):
-    anchor = '<section class="site-conclusion wrap" id="conclusao">'
+    anchor = '<section class="site-glossary wrap" id="glossario">'
     assert page.count(anchor) == 1
     return page.replace(anchor, SECTION + anchor, 1)
