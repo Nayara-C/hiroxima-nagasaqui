@@ -164,4 +164,6 @@ def apply_adjustments(page):
     page = apply_conclusion(page)
     page = page.replace('src="site/app.js"', 'src="site/app.js?v=3"', 1)
     page = page.replace('</head>', '<link rel="stylesheet" href="site/ajustes.css?v=8"><script src="site/ajustes.js?v=6" defer></script></head>', 1)
+    from revisao import apply_revision
+    page = apply_revision(page)
     return page

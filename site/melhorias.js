@@ -34,7 +34,7 @@
           if (why) { why.hidden = false; why.insertAdjacentText('afterbegin', ok ? 'Certo. ' : 'Não exatamente. '); }
           answered++; if (ok) right++;
           if (answered === total && score) {
-            score.textContent = right + ' de ' + total + ' certas. ' + (right === total ? 'Estás pronto para os estudos dos sobreviventes.' : 'Podes voltar atrás e rever — ou seguir em frente.');
+            score.textContent = right + ' de ' + total + ' certas. ' + (right === total ? 'Estás pronto para os estudos dos sobreviventes.' : 'Podes voltar atrás e rever, ou seguir em frente.');
           }
         });
       });
@@ -114,9 +114,9 @@
     });
     var t;
     if (d === 0) t = 'Dia ' + d + ': tudo parece normal.';
-    else if (!low.length) t = 'Dia ' + d + ': o sangue ainda tem reservas. A pessoa pode sentir-se melhor — mas nada está a ser reposto.';
+    else if (!low.length) t = 'Dia ' + d + ': o sangue ainda tem reservas. A pessoa pode sentir-se melhor, mas nada está a ser reposto.';
     else if (low.indexOf('vermelhos') < 0) t = 'Dia ' + d + ': faltam ' + (low.indexOf('plaquetas') > -1 ? 'defesas e plaquetas' : 'defesas') + '. Uma infeção ou uma hemorragia pode tornar-se fatal — mesmo depois de a pessoa ter parecido melhorar.';
-    else t = 'Dia ' + d + ': também os glóbulos vermelhos já se esgotaram — mas isto só aconteceria muito depois.';
+    else t = 'Dia ' + d + ': também os glóbulos vermelhos já se esgotaram, mas isto só aconteceria muito depois.';
     msg.textContent = t;
   }
   range.addEventListener('input', update);
