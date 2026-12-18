@@ -188,3 +188,21 @@
 .intro-video-text{margin-top:22px;max-width:70ch}
 .intro-video-text summary{cursor:pointer;font-weight:600;font-size:15px;color:#ece7dd}
 .intro-video-text p{font-size:16.5px;line-height:1.65;color:#c9c4b8;margin:12px 0 0}
+
+/* Fim do site (memória, conclusão, glossário): o mesmo ritmo de espaços em todos. */
+:is(#memoria,#conclusao,#glossario)>.eyebrow{margin:0 0 22px}
+:is(#memoria,#conclusao,#glossario)>h2.rd-title{margin:0 0 64px}
+:is(#memoria,#conclusao) article>h3{margin:0 0 14px}
+:is(#memoria,#conclusao,#glossario) :is(article p,dd){font-size:17px;line-height:1.75}
+#memoria article>.eyebrow{margin:0 0 12px}
+#memoria article>.memory-distance{margin:6px 0 24px}
+#memoria article>blockquote{margin:0 0 16px}
+#memoria article>.rad-note{margin:0 0 24px}
+#memoria article>p+p{margin-top:16px}
+#memoria article>h3:not(:first-child){margin-top:0}
+#conclusao>.closing-words{margin:80px 0}
+#glossario>dl{margin-top:0}
+#glossario dd{margin:8px 0 0}
+.memory-grid,.conclusion-steps{column-gap:45px;row-gap:45px}
+@media(min-width:681px){.memory-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){:is(#memoria,#conclusao,#glossario)>h2.rd-title{margin-bottom:40px}#conclusao>.closing-words{margin:56px 0}}
