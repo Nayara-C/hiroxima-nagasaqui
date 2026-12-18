@@ -16,13 +16,14 @@
 })();
 
 // Abertura: quando a animação acaba, a página desce sozinha — «Como chegámos aqui?»,
-// os anos a recuar de 1945 a 1931 — até «Antes de agosto, 1931».
+// os anos a recuar de 1945 a 1931 — até ao vídeo de introdução.
 // Pára logo que o leitor mexe na página (roda, toque, teclado ou clique).
 (() => {
   const film = document.querySelector('#opening-film');
   const opening = document.querySelector('.film-opening');
   const question = document.querySelector('#pergunta');
-  const target = document.querySelector('#contexto');
+  // Pára no vídeo de introdução (que não começa sozinho: tem som).
+  const target = document.querySelector('#introducao') || document.querySelector('#contexto');
   if (!film || !opening || !question || !target) return;
   const reduced = () => document.documentElement.classList.contains('reduce-motion') ||
     matchMedia('(prefers-reduced-motion: reduce)').matches;
